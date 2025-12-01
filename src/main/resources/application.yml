@@ -1,0 +1,29 @@
+server:
+  port: 8080     # Puerto donde se levantará el servicio Spring Boot
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      miCircuito:                     # Nombre del Circuit Breaker
+        failure-rate-threshold: 50    # Si el 50% de las llamadas fallan → el circuito se abre
+        sliding-window-size: 5        # Toma las últimas 5 llamadas para calcular métricas
+        wait-duration-in-open-state: 5s   # Tiempo que permanecerá OPEN antes de pasar a HALF_OPEN
+
+  timelimiter:
+    instances:
+      miCircuito:                     # Mismo nombre → se vincula a este Circuit Breaker
+        timeout-duration: 2s          # Tiempo máximo permitido para una llamada async (CompletableFuture)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, circuitbreakers  
+        # Exponemos endpoints de Actuator:
+        # - /actuator/health
+        # - /actuator/info
+        # - /actuator/metrics
+        # - /actuator/circuitbreakers
+  endpoint:
+    health:
+      show-details: always            # Muestra detalles completos en /actuator/health (útil para ver estado del CB)
