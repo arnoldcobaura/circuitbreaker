@@ -48,13 +48,9 @@ curl http://localhost:8080/test
   -------------------------------------------------------------------------------------------------
   Endpoint                                                Descripción
   ------------------------------------------------------- -----------------------------------------
-  `/actuator/health`                                      Estado de la aplicación y del Circuit
-                                                          Breaker
-
+  `/actuator/health`                                      Estado de la aplicación y del Circuit Breaker
   `/actuator/circuitbreakers`                             Estado detallado del circuito
-
   `/actuator/metrics`                                     Lista de métricas
-
   `/actuator/metrics/resilience4j.circuitbreaker.state`   Estado del circuito (numérico)
   -------------------------------------------------------------------------------------------------
 
@@ -142,12 +138,10 @@ management:
 
 ## 📊 Estados del Circuit Breaker
 
-  Estado      Significado
-  ----------- ----------------------------------
-  CLOSED      Opera normal
-  OPEN        Demasiados fallos, corta el paso
-  HALF_OPEN   Prueba si ya se recuperó
-  CLOSED      Si las pruebas salen bien
+- CLOSED:     Funciona con normalidad; todas las llamadas pasan
+- OPEN:       Se han detectado demasiados fallos; bloquea las llamadas
+- HALF_OPEN:  Permite algunas llamadas de prueba para ver si el servicio se recuperó;
+              si salen bien, el circuito vuelve a CLOSED
 
 ------------------------------------------------------------------------
 
